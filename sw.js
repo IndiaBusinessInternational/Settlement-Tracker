@@ -1,7 +1,7 @@
 // IBI Settlement Tracker — service worker
 // HTML/app-shell = NETWORK-FIRST (a normal refresh always gets the latest version;
 // falls back to cache only when offline). Static assets = cache-first.
-const CACHE = 'ibi-settlement-v5_12';
+const CACHE = 'ibi-settlement-v5_13';
 const ASSETS = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './ibi-share.js'];
 
 self.addEventListener('install', e => {

@@ -913,7 +913,7 @@ td {
 <!-- HEADER -->
 <header>
   <div class="topbar">
-    <span class="version-badge" id="versionBadge">IBI Settlement Tracker v5.12</span>
+    <span class="version-badge" id="versionBadge">IBI Settlement Tracker v5.13</span>
     <span class="live-clock" id="liveClock">—</span>
     <div class="topbar-actions">
       <button class="install-btn" id="installBtn" onclick="pwaInstall()" style="display:none" title="Install IBI Settlement Tracker">📥 Install</button>
@@ -1203,7 +1203,8 @@ function getTrackerNames_() {
     <strong style="color:#f59e0b">* Courier Charges</strong> —
     <strong>Amazon:</strong> Easy Ship / ATS fee deducted from settlement (from <code>other-amount</code> column) ·
     <strong>Flipkart:</strong> eKart reverse pickup only (charged to seller on returns; forward delivery is paid by customer) ·
-    <strong>Meesho/ShopClues:</strong> Delhivery logistics deduction per report mapping
+    <strong>Meesho/ShopClues:</strong> Delhivery logistics deduction per report mapping ·
+    <strong>Bazaar.in:</strong> Bazaar.in pays the courier both ways (nothing is charged to us)
   </div>
   <div class="report-bar">
     <label>REPORT</label>
@@ -1390,6 +1391,31 @@ const PLATFORMS = [
     }
   },
   {
+    id: 'bazaarin',
+    name: 'Bazaar.in',
+    color: '#8b5cf6',
+    logo: `<svg viewBox="0 0 90 30" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="3" width="24" height="24" rx="6" fill="#8b5cf6"/>
+      <text x="5" y="21" font-family="Arial" font-weight="bold" font-size="14" fill="white">Bz</text>
+      <text x="29" y="21" font-family="Arial" font-weight="bold" font-size="13" fill="#8b5cf6">Bazaar.in</text>
+    </svg>`,
+    hint: 'Settlement / Payment Report (.xlsx, .csv)',
+    colHints: {
+      orderId:       ['Order ID','order id','Order No','Order Number','order number'],
+      orderDate:     ['Order Date','order date','Ordered Date','Created At'],
+      product:       ['Product Name','product name','Product','Item','Product Title'],
+      sku:           ['SKU','sku','Seller SKU','Item Code'],
+      qty:           ['Quantity','quantity','Qty','qty'],
+      sellingPrice:  ['Order Total','order total','Selling Price','Amount','amount'],
+      fees:          ['Fee','fee','Commission','commission','Payment Gateway Fee','Platform Fee'],
+      courier:       ['Shipping Fee','shipping fee','Courier Fee','Logistics Fee'],
+      netSettlement: ['Settlement Amount','settlement amount','Net Payout','Net Settlement','Payout'],
+      settlementDate:['Settlement Date','settlement date','Payment Date','Payout Date'],
+      status:        ['Status','status','Order Status'],
+      returnFlag:    ['Return Status','return status','Return Type']
+    }
+  },
+  {
     id: 'custom',
     name: 'Custom',
     color: '#a855f7',
@@ -1433,7 +1459,7 @@ let activeMapping = null; // currently visible mapping tab
 //  INIT
 // ═══════════════════════════════════════════════
 // App version — bump this on every update.  vX.Y → Y = small patch, X = big feature.
-const APP_VERSION = 'v5.12';
+const APP_VERSION = 'v5.13';
 
 function init() {
   const vb = document.getElementById('versionBadge');
